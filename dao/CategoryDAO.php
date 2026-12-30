@@ -14,7 +14,7 @@ class CategoryDAO
 
     public function getAll(): array
     {
-        $sql = "SELECT * FROM categories ORDER BY id DESC";
+        $sql = "SELECT * FROM categories";
         $stmt = $this->conn->query($sql);
         $categories = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

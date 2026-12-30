@@ -14,7 +14,7 @@ class ProductDAO
 
     public function getAll(): array
     {
-        $sql = "SELECT * FROM products ORDER BY id DESC";
+        $sql = "SELECT * FROM products";
         $stmt = $this->conn->query($sql);
         $products = [];
 

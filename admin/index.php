@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . "/../config/app.php";
-require_once PROJECT_ROOT . "/../DoTrungNghia_MyWeb/controllers/admin/DashboardController.php";
-require_once PROJECT_ROOT . "/../DoTrungNghia_MyWeb/controllers/admin/CategoryController.php";
-require_once PROJECT_ROOT . "/../DoTrungNghia_MyWeb/controllers/admin/BrandController.php";
-require_once PROJECT_ROOT . "/../DoTrungNghia_MyWeb/controllers/admin/ProductController.php";
-require_once PROJECT_ROOT . "/../DoTrungNghia_MyWeb/controllers/admin/UserController.php";
+require_once PROJECT_ROOT . "/controllers/admin/DashboardController.php";
+require_once PROJECT_ROOT . "/controllers/admin/CategoryController.php";
+require_once PROJECT_ROOT . "/controllers/admin/BrandController.php";
+require_once PROJECT_ROOT . "/controllers/admin/ProductController.php";
+require_once PROJECT_ROOT . "/controllers/admin/UserController.php";
 // Nhúng Controller
 $page = $_GET["page"] ?? "dashboard";
 $action = $_GET["action"] ?? "index";
@@ -15,19 +15,115 @@ switch ($page) {
         break;
     case "category":
         $controller = new CategoryController();
-        $controller->index();
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+            case "store":
+                $controller->store();
+                break;
+            case "edit":
+                $controller->edit();
+                break;
+            case "update":
+                $controller->update();
+                break;
+            case "delete":
+                $controller->delete();
+                break;
+            default:
+                // Trả về mã trạng thái HTTP 404 (Not Found)
+                http_response_code(404);
+                echo "Chức năng không tồn tại.";
+                break;
+        }
         break;
     case "brand":
         $controller = new BrandController();
-        $controller->index();
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+            case "store":
+                $controller->store();
+                break;
+            case "edit":
+                $controller->edit();
+                break;
+            case "update":
+                $controller->update();
+                break;
+            case "delete":
+                $controller->delete();
+                break;
+            default:
+                // Trả về mã trạng thái HTTP 404 (Not Found)
+                http_response_code(404);
+                echo "Chức năng không tồn tại.";
+                break;
+        }
         break;
     case "product":
         $controller = new ProductController();
-        $controller->index();
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+            case "store":
+                $controller->store();
+                break;
+            case "edit":
+                $controller->edit();
+                break;
+            case "update":
+                $controller->update();
+                break;
+            case "delete":
+                $controller->delete();
+                break;
+            default:
+                // Trả về mã trạng thái HTTP 404 (Not Found)
+                http_response_code(404);
+                echo "Chức năng không tồn tại.";
+                break;
+        }
         break;
     case "user":
         $controller = new UserController();
-        $controller->index();
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+            case "store":
+                $controller->store();
+                break;
+            case "edit":
+                $controller->edit();
+                break;
+            case "update":
+                $controller->update();
+                break;
+            case "delete":
+                $controller->delete();
+                break;
+            default:
+                // Trả về mã trạng thái HTTP 404 (Not Found)
+                http_response_code(404);
+                echo "Chức năng không tồn tại.";
+                break;
+        }
         break;
     default:
         // Trả về mã trạng thái HTTP 404 (Not Found)
